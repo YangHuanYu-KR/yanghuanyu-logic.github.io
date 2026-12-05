@@ -1,0 +1,129 @@
+@font-face {
+  font-family: "CV Chinese Serif";
+  src: url("cv/chinese-name.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libertinus Serif";
+  src: url("fonts/libertinus-serif-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libertinus Serif";
+  src: url("fonts/libertinus-serif-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libertinus Serif";
+  src: url("fonts/libertinus-serif-italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; background: #fff; }
+h1, h2, h3, p, ul, address { margin: 0; }
+a { color: #0000ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.skip-link { position: absolute; top: 0; left: 0; padding: 0.4rem; background: #fff; transform: translateY(-110%); }
+.skip-link:focus { transform: none; }
+
+/* The build reads these page dimensions and type sizes from the print layout. */
+.page {
+  width: min(100%, var(--cv-page-width));
+  padding: var(--cv-margin);
+  margin-inline: auto;
+  font: var(--cv-text-size)/var(--cv-text-leading) "Libertinus Serif", Georgia, serif;
+  font-synthesis: none;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: max-content 55% 15%;
+  grid-template-areas: "name affiliation photo" "name interests photo" "name contact photo";
+  justify-content: space-between;
+  align-items: start;
+}
+.name-line { grid-area: name; width: max-content; align-self: center; }
+h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-space: nowrap; }
+.chinese-name {
+  margin-top: 2pt;
+  font: var(--cv-name-size)/var(--cv-name-leading) "CV Chinese Serif", "Songti SC", SimSun, serif;
+  text-align-last: justify;
+  text-justify: inter-character;
+}
+.portrait { grid-area: photo; width: 100%; height: auto; display: block; align-self: center; }
+.affiliation { grid-area: affiliation; }
+.position { font-weight: 700; color: var(--cv-accent); }
+.interests { grid-area: interests; margin-top: var(--cv-entry-gap); }
+.interests h2 { font-size: inherit; line-height: inherit; }
+.interests ul { padding-left: 1em; }
+.interests li::marker { color: var(--cv-accent); }
+.contact { grid-area: contact; display: flex; flex-wrap: wrap; gap: 0 1em; margin-top: var(--cv-entry-gap); font-style: normal; }
+
+.section {
+  /* The preceding HTML line box already includes part of the TeX vertical space. */
+  margin-top: calc(var(--cv-section-gap) - var(--cv-entry-gap));
+  padding-top: var(--cv-entry-gap);
+  position: relative;
+}
+.section::before {
+  content: "";
+  display: block;
+  height: 0.4pt;
+  background: #000;
+  position: absolute;
+  inset: 0 0 auto;
+}
+.section > h2 {
+  font-size: var(--cv-heading-size);
+  line-height: var(--cv-heading-leading);
+}
+.section > h2::before { content: "|"; margin-right: 0.5em; color: var(--cv-accent); }
+.entries { list-style: none; padding: 0; }
+.entries > li { margin-top: var(--cv-entry-gap); }
+.entries h3 { font-size: inherit; line-height: inherit; }
+
+.publications li { padding-left: 1em; text-indent: -1em; overflow-wrap: anywhere; }
+.publications strong { color: var(--cv-accent); }
+.paper-title { font-style: normal; }
+.plan {
+  display: block;
+  text-indent: 0;
+  font-size: var(--cv-small-size);
+  line-height: var(--cv-small-leading);
+}
+.details { display: flex; align-items: baseline; justify-content: space-between; gap: 0 1em; }
+.date { white-space: nowrap; }
+.details + p { font-size: var(--cv-small-size); line-height: var(--cv-small-leading); }
+.service strong { margin-right: 1em; }
+
+@media screen and (max-width: 44rem) {
+  .page {
+    --cv-text-size: 1.05rem;
+    --cv-text-leading: 1.36;
+    --cv-small-size: 0.98rem;
+    --cv-small-leading: 1.35;
+    --cv-heading-size: 1.2rem;
+    --cv-heading-leading: 1.2;
+    --cv-name-size: clamp(1.7rem, 7vw, 2.2rem);
+    --cv-name-leading: 1.1;
+    --cv-entry-gap: 0.45rem;
+    --cv-section-gap: 1rem;
+    padding: clamp(1rem, 4vw, 1.65rem);
+  }
+  .profile {
+    grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 19vw, 7rem);
+    grid-template-areas: "name photo" "affiliation affiliation" "interests interests" "contact contact";
+    column-gap: 0.8rem;
+  }
+  .affiliation { margin-top: 0.8rem; }
+  .section { margin-top: var(--cv-section-gap); }
+  .details { flex-wrap: wrap; }
+}

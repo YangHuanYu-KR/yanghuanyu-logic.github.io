@@ -1,0 +1,83 @@
+% Printable edition. The preview package measures the complete CV as one page.
+\usepackage{libertinus,graphicx,xcolor,enumitem}
+\newfontface\cvchinesefont{chinese-name.otf}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage[xetex,active,tightpage]{preview}
+\definecolor{mypink}{RGB}{190,120,145}
+\hypersetup{pdftitle={\CVName{} - Curriculum Vitae},pdfauthor={\CVName}}
+\urlstyle{same}
+
+\newlength{\cvborder}
+\setlength{\cvborder}{15mm}
+\setlength{\textwidth}{\dimexpr210mm-2\cvborder\relax}
+\setlength{\PreviewBorder}{\cvborder}
+% Hand the browser the actual LaTeX dimensions, expressed in CSS points (bp).
+\ExplSyntaxOn
+\NewExpandableDocumentCommand{\cvcsslength}{m}{\dim_to_decimal_in_bp:n{#1}pt}
+\NewExpandableDocumentCommand{\cvcsscolor}{m}{\c_hash_str #1}
+% Space the characters across the English name while keeping one copyable word.
+\NewDocumentCommand{\cvchinesename}{m}{
+    \hbox_to_wd:nn {\linewidth}{
+        \LARGE\cvchinesefont
+        \pdfstringdef\cvpdfname{#1}
+        \special{pdf:literal~direct~ /Span<</ActualText(\cvpdfname)>>BDC}
+        \tl_map_inline:nn {#1}{##1\hfil}\unskip
+        \special{pdf:literal~direct~ EMC}
+    }
+}
+\ExplSyntaxOff
+\newwrite\cvmetrics
+\makeatletter
+\newcommand{\cvfontmetrics}[2]{\begingroup #2%
+    \immediate\write\cvmetrics{--cv-#1-size: \cvcsslength{\f@size pt};}%
+    \immediate\write\cvmetrics{--cv-#1-leading: \cvcsslength{\baselineskip};}%
+    \endgroup}
+\makeatother
+\AtBeginDocument{%
+    \immediate\openout\cvmetrics=web-metrics.css
+    \immediate\write\cvmetrics{--cv-page-width: \cvcsslength{\textwidth+2\cvborder};}%
+    \immediate\write\cvmetrics{--cv-margin: \cvcsslength{\cvborder};}%
+    \immediate\write\cvmetrics{--cv-entry-gap: \cvcsslength{\smallskipamount};}%
+    \immediate\write\cvmetrics{--cv-section-gap: \cvcsslength{\medskipamount};}%
+    \convertcolorspec{named}{mypink}{HTML}{\cvaccent}%
+    \immediate\write\cvmetrics{--cv-accent: \cvcsscolor{\cvaccent};}%
+    \cvfontmetrics{text}{\normalsize}\cvfontmetrics{small}{\small}%
+    \cvfontmetrics{heading}{\large}\cvfontmetrics{name}{\LARGE}%
+    \immediate\closeout\cvmetrics}
+\newenvironment{cvpage}
+    {\noindent\begin{minipage}{\textwidth}\raggedright
+     \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}}
+    {\end{minipage}}
+\PreviewEnvironment{cvpage}
+
+\newsavebox{\cvnamebox}
+\newcommand{\cvprofile}[8]{%
+    \sbox{\cvnamebox}{\LARGE\bfseries #1}%
+    \begin{minipage}[c]{\wd\cvnamebox}
+        \usebox{\cvnamebox}\par\vspace{2pt}
+        \cvchinesename{#2}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.55\linewidth}\raggedright
+        {\color{mypink}\textbf{#4}}\par #5\par #6\par\smallskip
+        \textbf{Research interests}
+        \begin{itemize}[leftmargin=1em,label={\textcolor{mypink}{\textbullet}},nosep]
+            #8
+        \end{itemize}\smallskip
+        \href{mailto:#7}{#7}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.15\linewidth}\includegraphics[width=\linewidth]{#3}\end{minipage}\par
+}
+\newcommand{\topic}[2]{\item \ccslink{#1}{#2}}
+
+\newenvironment{cvsection}[2]
+    {\par\medskip\hrule\smallskip
+     {\large\bfseries\textcolor{mypink}{|}\enspace #2\par}}
+    {\par}
+\newcommand{\self}[1]{\textcolor{mypink}{\textbf{#1}}}
+\newcommand{\cvitalic}[1]{\emph{#1}}
+\newcommand{\paper}[3]{\par\smallskip
+    {\leftskip=1em\noindent\hspace*{-1em}#1. “#2.” #3\par}}
+\newcommand{\planline}[1]{\par{\small #1\par}}
+\newcommand{\entry}[4]{\par\smallskip
+    \textbf{#1}\par #2\hfill\mbox{#3}\par{\small #4\par}}
+\newcommand{\service}[2]{\par\smallskip\textbf{#1}\quad #2\par}

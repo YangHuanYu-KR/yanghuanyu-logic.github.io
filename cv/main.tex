@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+
+\newcommand{\CVName}{Yang Huanyu}
+\newcommand{\CVEmail}{yanghuanyu@mail.ustc.edu.cn}
+\ifdefined\WebEdition
+    \input{web-layout.tex}
+\else
+    \input{print-layout.tex}
+\fi
+\newcommand{\ccslink}[2]{\href{https://cran.r-project.org/web/classifications/ACM-2012.html\#_#2}{#1}}
+\newcommand{\underreview}[1]{\cvitalic{Manuscript under review at #1.}}
+\newcommand{\preprint}[2]{\href{https://arxiv.org/abs/#1}{arXiv:#1} (#2).}
+\newcommand{\proceedings}[4]{In \cvitalic{#1} (#2), pp. #3. \href{https://doi.org/#4}{doi:#4}.}
+\newcommand{\submissionplan}[1]{\planline{Planned submission to #1.}}
+\title{\CVName{} · Academic Homepage}
+
+\begin{document}
+\begin{cvpage}
+
+\cvprofile{\CVName}{杨环宇}{portrait.jpg}
+    {Ph.D. Student in Computer Application Technology}
+    {School of Computer Science and Technology}
+    {University of Science and Technology of China}
+    {\CVEmail}
+    {%
+        \topic{Answer Set Programming}{10010196}
+        \topic{Knowledge Representation and Reasoning}{10010187}
+        \topic{Planning and Scheduling}{10010199}
+        \topic{Nonmonotonic Reasoning}{10010189}
+    }
+
+\begin{cvsection}{publications}{Publications and Manuscripts}
+% List first-author, corresponding-author, and other co-authored work in that order.
+\paper{\self{H. Yang}, Y. Wu, F. Zhu, and J. Ji}
+    {Sort-Aware Grounding for Incremental Answer Set Solving}
+    {\underreview{AAMAS 2027}}
+\paper{\self{H. Yang}, Y. Wu, and J. Ji}
+    {A Four-Valued Normative Intermediate Representation for ASP-Oriented Compliance Reasoning}
+    {\preprint{2606.04619}{2026}\submissionplan{ICLP 2027 (TC)}}
+\paper{\self{H. Yang}, F. Zhu, Y. Wu, and J. Ji}
+    {Diminution: On Reducing the Size of Grounding ASP Programs}
+    {\preprint{2508.08633}{2025}\submissionplan{ICLP 2027 (TC)}}
+\paper{Y. Zhao, J. Li, J. Zhang, J. Nie, N. Zhao, S. Wang, \self{H. Yang}, and J. Ji}
+    {A Hybrid RAG–ASP Framework for Power Generation Scheduling}
+    {\proceedings{IEEE 7th International Conference on Energy, Power and Grid (ICEPG)}
+        {2025}{924–930}{10.1109/ICEPG67373.2025.11466859}}
+\paper{Y. Wu, H. Wang, \self{H. Yang}, J. Ji, and F. Lin}
+    {SpecPath: Testing Coding Agents Across Contract-Equivalent Specification Histories}
+    {\preprint{2608.09799}{2026}}
+\paper{X. Lin, Y. Wu, \self{H. Yang}, Y. Huang, Y. Zhang, J. Ji, and Y. Zhang}
+    {Improving Efficiency of Answer Set Planning with Rough Solutions from Large Language Models for Robotic Task Planning}
+    {\proceedings{Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence (IJCAI-25)}
+        {2025}{4570–4578}{10.24963/ijcai.2025/509}}
+\paper{W. Yu, J. Peng, \self{H. Yang}, J. Zhang, Y. Duan, J. Ji, and Y. Zhang}
+    {LDP: A Local Diffusion Planner for Efficient Robot Navigation and Collision Avoidance}
+    {\proceedings{IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}
+        {2024}{5466–5472}{10.1109/IROS58592.2024.10802009}}
+\end{cvsection}
+
+\begin{cvsection}{projects}{Research Projects}
+\entry{Ontology Builder in ADAS Domain and Its Application}
+    {Volkswagen Group China Technology Company Limited}{Dec. 2025 – Dec. 2026}
+    {Technical lead.}
+\entry{Knowledge Graph Generation for Robotic Process Planning and Offline Programming Platform}
+    {National Key R\&D Program of China}{Dec. 2023 – Nov. 2026}
+    {Responsible for constructing a knowledge graph for industrial spraying and developing and optimizing graph-based models for parameter recommendation and reasoning.}
+\entry{Development of an Evolvable Learning-based Autonomous Driving Foundation Model}
+    {Geely}{Apr. 2024 – Jan. 2025}
+    {Responsible for building an ASP-based cognitive reasoning module for safe planning and decision-making in autonomous driving.}
+\entry{Research on Proactive Safety Enhancement for Autonomous Driving}
+    {iFLYTEK}{Jan. 2024 – Jun. 2026}
+    {Designed and implemented a system for generating and filtering driving scenarios using logic to support proactive safety evaluation and optimization.}
+\end{cvsection}
+
+\begin{cvsection}{education}{Education}
+\entry{Ph.D. in Computer Application Technology}
+    {University of Science and Technology of China}{Sep. 2025 – Present}
+    {School of Computer Science and Technology}
+\entry{M.Eng. in Big Data Technology and Engineering}
+    {University of Science and Technology of China}{Sep. 2023 – Jul. 2025}
+    {School of Artificial Intelligence and Data Science}
+\end{cvsection}
+
+\begin{cvsection}{teaching}{Teaching Experience}
+\entry{Combinatorics}{COMP6002P01 · Graduate teaching assistant}{Fall 2026}
+    {Taught by Yinlong Xu and Min Lv}
+\entry{Reinforcement Learning}{DSCI6003P01 · Graduate teaching assistant}{Fall 2024}
+    {Taught by Jianmin Ji}
+\entry{Fundamentals of Artificial Intelligence}{01111902 · Undergraduate teaching assistant}{Spring 2023}
+    {Taught by Jianmin Ji}
+\end{cvsection}
+
+\begin{cvsection}{service}{Academic Service}
+\service{Program committee}{AAAI 2026, AAAI 2027}
+\service{Subreviewer}{KR 2025}
+\end{cvsection}
+
+\end{cvpage}
+\end{document}

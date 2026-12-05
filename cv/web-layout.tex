@@ -1,0 +1,29 @@
+% TeX4ht edition. Text and links between the markup tags are typeset by LaTeX.
+\usepackage{hyperref}
+\newcommand{\cvhash}{\string##}
+\newenvironment{cvpage}
+    {\HCode{<a class="skip-link" href="\cvhash publications">Skip to publications and manuscripts</a><main class="page" id="top">}}
+    {\HCode{</main>}}
+
+\newcommand{\cvprofile}[8]{%
+    \HCode{<header class="profile" aria-labelledby="name"><div class="name-line"><h1 id="name">}#1%
+    \HCode{</h1><p class="chinese-name" lang="zh-Hans">\detokenize{#2}</p></div>}%
+    \HCode{<div class="affiliation"><p class="position">}#4\HCode{</p><p>}#5\HCode{<br />}#6\HCode{</p></div>}%
+    \HCode{<section class="interests" aria-labelledby="interests-heading"><h2 id="interests-heading">Research interests</h2><ul>}#8\HCode{</ul></section>}%
+    \HCode{<address class="contact">}\href{mailto:#7}{#7}%
+    \HCode{<a href="cv/yang-huanyu.pdf" type="application/pdf" download="yang-huanyu.pdf">Download CV (PDF)</a></address>}%
+    \HCode{<img class="portrait" src="cv/#3" width="914" height="1280" alt="Portrait of #1" /></header>}%
+}
+\newcommand{\topic}[2]{\HCode{<li>}\ccslink{#1}{#2}\HCode{</li>}}
+
+\newenvironment{cvsection}[2]
+    {\HCode{<section class="section" id="#1" aria-labelledby="#1-heading"><h2 id="#1-heading">}#2%
+     \HCode{</h2><ul class="entries #1">}}
+    {\HCode{</ul></section>}}
+\newcommand{\self}[1]{\HCode{<strong>}#1\HCode{</strong>}}
+\newcommand{\cvitalic}[1]{\HCode{<em>}#1\HCode{</em>}}
+\newcommand{\paper}[3]{\HCode{<li><p class="citation">}#1. \HCode{<cite class="paper-title">}“#2.”\HCode{</cite>} #3\HCode{</p></li>}}
+\newcommand{\planline}[1]{\HCode{<span class="plan">}#1\HCode{</span>}}
+\newcommand{\entry}[4]{\HCode{<li><h3>}#1\HCode{</h3><p class="details">}#2%
+    \HCode{<span class="date">}#3\HCode{</span></p><p>}#4\HCode{</p></li>}}
+\newcommand{\service}[2]{\HCode{<li><strong>}#1\HCode{</strong> }#2\HCode{</li>}}
