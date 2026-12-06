@@ -103,6 +103,15 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
 .date { white-space: nowrap; }
 .details + p { font-size: var(--cv-small-size); line-height: var(--cv-small-leading); }
 .service strong { margin-right: 1em; }
+.site-footer {
+  margin-top: 1.5em;
+  padding-top: 0.6em;
+  border-top: 0.4pt solid #ccc;
+  color: #555;
+  font-size: var(--cv-small-size);
+  line-height: var(--cv-small-leading);
+  text-align: right;
+}
 
 @media screen and (max-width: 44rem) {
   .page {

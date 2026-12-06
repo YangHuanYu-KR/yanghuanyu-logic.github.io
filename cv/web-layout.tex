@@ -2,8 +2,8 @@
 \usepackage{hyperref}
 \newcommand{\cvhash}{\string##}
 \newenvironment{cvpage}
-    {\HCode{<a class="skip-link" href="\cvhash publications">Skip to publications and manuscripts</a><main class="page" id="top">}}
-    {\HCode{</main>}}
+    {\HCode{<a class="skip-link" href="\cvhash publications">Skip to publications and manuscripts</a><div class="page"><main id="top">}}
+    {\HCode{</main><footer class="site-footer">Last updated on <time datetime="\WebUpdatedISO">\WebUpdatedDate</time></footer></div>}}
 
 \newcommand{\cvprofile}[8]{%
     \HCode{<header class="profile" aria-labelledby="name"><div class="name-line"><h1 id="name">}#1%
