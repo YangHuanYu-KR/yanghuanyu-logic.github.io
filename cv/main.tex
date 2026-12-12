@@ -2,10 +2,11 @@
 
 \newcommand{\CVName}{Yang Huanyu}
 \newcommand{\CVEmail}{yanghuanyu@mail.ustc.edu.cn}
-\newcommand{\CVProfiles}{%
-    \profilelink{https://scholar.google.com/citations?user=ZQscHlwAAAAJ}{scholar}{Google Scholar}
-    \profilelink{https://dblp.org/pid/414/9716}{dblp}{DBLP}
-    \profilelink{https://orcid.org/0009-0005-8932-6908}{orcid}{ORCID}}
+\newcommand{\CVProfiles}[2][\space]{%
+    \profilelink{https://scholar.google.com/citations?user=ZQscHlwAAAAJ}{scholar}{Google Scholar}#1%
+    \profilelink{https://dblp.org/pid/414/9716}{dblp}{DBLP}#1%
+    \profilelink{https://orcid.org/0009-0005-8932-6908}{orcid}{ORCID}#1%
+    \profilelink{mailto:#2}{email}{Email #2}}
 \ifdefined\WebEdition
     \input{web-layout.tex}
 \else

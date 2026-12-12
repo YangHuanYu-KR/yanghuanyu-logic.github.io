@@ -46,22 +46,23 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .profile {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr) 15%;
-  grid-template-areas: "name affiliation photo" "name interests photo" "name contact photo";
+  grid-template-areas: "name affiliation photo" "name interests photo";
   column-gap: 1em;
   align-items: start;
 }
-.name-line { grid-area: name; min-width: 0; align-self: center; }
-.names { width: max-content; }
+.name-line { grid-area: name; width: max-content; align-self: center; }
 .profile-links {
+  --icon-padding: 4px;
   display: flex;
-  gap: 0.25rem;
-  margin-top: var(--cv-entry-gap);
+  justify-content: space-between;
+  margin-top: calc(var(--cv-entry-gap) + 0.3rem);
+  /* Keep the outer icons aligned with the name while expanding their click areas. */
+  margin-inline: calc(0px - var(--icon-padding));
 }
 .profile-links a {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  padding: var(--icon-padding);
   border-radius: 0.25rem;
 }
 .profile-links a:hover { background: #f1f1f1; }
@@ -79,7 +80,6 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
 .interests h2 { font-size: inherit; line-height: inherit; }
 .interests ul { padding-left: 1em; }
 .interests li::marker { color: var(--cv-accent); }
-.contact { grid-area: contact; margin-top: var(--cv-entry-gap); font-style: normal; }
 
 .section {
   /* The preceding HTML line box already includes part of the TeX vertical space. */
@@ -143,11 +143,11 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
   }
   .profile {
     grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 19vw, 7rem);
-    grid-template-areas: "name photo" "affiliation affiliation" "interests interests" "contact contact";
+    grid-template-areas: "name photo" "affiliation affiliation" "interests interests";
     column-gap: 0.8rem;
   }
   .affiliation { margin-top: 0.8rem; }
   .section { margin-top: var(--cv-section-gap); }
   .details { flex-wrap: wrap; }
-  .profile-links a { width: 2.75rem; height: 2.75rem; }
+  .profile-links { --icon-padding: 10px; }
 }

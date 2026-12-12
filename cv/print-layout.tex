@@ -60,16 +60,15 @@
     \sbox{\cvnamebox}{\LARGE\bfseries #1}%
     \begin{minipage}[c]{\wd\cvnamebox}
         \usebox{\cvnamebox}\par\vspace{2pt}
-        \cvchinesename{#2}\par\smallskip
-        {\small\CVProfiles\par}
+        \cvchinesename{#2}\par\medskip
+        \noindent\makebox[\linewidth]{\CVProfiles[\hfill]{#7}}\par
     \end{minipage}\hfill
     \begin{minipage}[c]{0.55\linewidth}\raggedright
         {\color{mypink}\textbf{#4}}\par #5\par #6\par\smallskip
         \textbf{Research interests}
         \begin{itemize}[leftmargin=1em,label={\textcolor{mypink}{\textbullet}},nosep]
             #8
-        \end{itemize}\smallskip
-        \href{mailto:#7}{#7}
+        \end{itemize}
     \end{minipage}\hfill
     \begin{minipage}[c]{0.15\linewidth}\includegraphics[width=\linewidth]{#3}\end{minipage}\par
 }
