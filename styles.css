@@ -45,9 +45,10 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 .profile {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) 15%;
+  grid-template-columns: max-content minmax(0, max-content) 15%;
   grid-template-areas: "name affiliation photo" "name interests photo";
   column-gap: 1em;
+  justify-content: space-between;
   align-items: start;
 }
 .name-line { grid-area: name; width: max-content; align-self: center; }
@@ -118,16 +119,21 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
 .details + p { font-size: var(--cv-small-size); line-height: var(--cv-small-leading); }
 .service strong { margin-right: 1em; }
 .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5em 1em;
   margin-top: 1.5em;
   padding-top: 0.6em;
   border-top: 0.4pt solid #ccc;
   color: #555;
   font-size: var(--cv-small-size);
   line-height: var(--cv-small-leading);
-  text-align: right;
 }
+.site-footer img { display: block; height: 18px; }
 
-@media screen and (max-width: 44rem) {
+@media screen and (max-width: 46rem) {
   .page {
     --cv-text-size: 1.05rem;
     --cv-text-leading: 1.36;
