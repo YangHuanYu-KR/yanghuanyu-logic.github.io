@@ -17,7 +17,7 @@
 \NewExpandableDocumentCommand{\cvcsscolor}{m}{\c_hash_str #1}
 % Space the characters across the English name while keeping one copyable word.
 \NewDocumentCommand{\cvchinesename}{m}{
-    \hbox_to_wd:nn {\linewidth}{
+    \hbox_to_wd:nn {\wd\cvnamebox}{
         \LARGE\cvchinesefont
         \pdfstringdef\cvpdfname{#1}
         \special{pdf:literal~direct~ /Span<</ActualText(\cvpdfname)>>BDC}
@@ -53,9 +53,10 @@
 \newsavebox{\cvnamebox}
 \newcommand{\cvprofile}[8]{%
     \sbox{\cvnamebox}{\LARGE\bfseries #1}%
-    \begin{minipage}[c]{\wd\cvnamebox}
+    \begin{minipage}[c]{0.27\linewidth}
         \usebox{\cvnamebox}\par\vspace{2pt}
-        \cvchinesename{#2}
+        \cvchinesename{#2}\par\smallskip
+        {\small\CVProfiles\par}
     \end{minipage}\hfill
     \begin{minipage}[c]{0.55\linewidth}\raggedright
         {\color{mypink}\textbf{#4}}\par #5\par #6\par\smallskip
@@ -63,7 +64,7 @@
         \begin{itemize}[leftmargin=1em,label={\textcolor{mypink}{\textbullet}},nosep]
             #8
         \end{itemize}\smallskip
-        \href{mailto:#7}{#7}\par{\small\CVProfiles\par}
+        \href{mailto:#7}{#7}
     \end{minipage}\hfill
     \begin{minipage}[c]{0.15\linewidth}\includegraphics[width=\linewidth]{#3}\end{minipage}\par
 }

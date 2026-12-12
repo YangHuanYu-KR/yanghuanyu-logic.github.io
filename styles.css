@@ -50,26 +50,17 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   column-gap: 1em;
   align-items: start;
 }
-.name-line {
-  grid-area: name;
-  display: grid;
-  grid-template-areas: "english links" "chinese .";
-  column-gap: 0.35em;
-  align-self: center;
-}
-.name-line h1 { grid-area: english; }
+.name-line { grid-area: name; min-width: 0; align-self: center; }
+.names { width: max-content; }
 .profile-links {
-  grid-area: links;
   display: flex;
-  gap: 0.5em;
-  align-self: start;
-  font-size: 0.8em;
-  line-height: 1.35;
+  flex-wrap: wrap;
+  gap: 0 0.65em;
+  margin-top: var(--cv-entry-gap);
 }
 .profile-links a { white-space: nowrap; }
 h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-space: nowrap; }
 .chinese-name {
-  grid-area: chinese;
   margin-top: 2pt;
   font: var(--cv-name-size)/var(--cv-name-leading) "CV Chinese Serif", "Songti SC", SimSun, serif;
   text-align-last: justify;
@@ -149,14 +140,8 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
     grid-template-areas: "name photo" "affiliation affiliation" "interests interests" "contact contact";
     column-gap: 0.8rem;
   }
-  .name-line { justify-content: start; }
   .affiliation { margin-top: 0.8rem; }
   .section { margin-top: var(--cv-section-gap); }
   .details { flex-wrap: wrap; }
-}
-
-@media screen and (max-width: 36rem) {
-  .name-line { grid-template-areas: "english" "chinese" "links"; }
-  .profile-links { margin-top: 0.3em; }
   .profile-links a { padding-block: 0.25em; }
 }
