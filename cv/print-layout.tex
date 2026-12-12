@@ -1,5 +1,6 @@
 % Printable edition. The preview package measures the complete CV as one page.
-\usepackage{libertinus,graphicx,xcolor,enumitem}
+\usepackage{libertinus,graphicx,xcolor}
+\usepackage[edges]{forest}
 \newfontface\cvchinesefont{chinese-name.otf}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \usepackage[xetex,active,tightpage]{preview}
@@ -63,16 +64,26 @@
         \cvchinesename{#2}\par\medskip
         \noindent\makebox[\linewidth]{\CVProfiles[\hfill]{#7}}\par
     \end{minipage}\hfill
-    \begin{minipage}[c]{0.5\linewidth}\raggedright
+    \begin{minipage}[c]{0.55\linewidth}\raggedright
         {\color{mypink}\textbf{#4}}\par #5\par #6\par\smallskip
-        \textbf{Research interests}
-        \begin{itemize}[leftmargin=1em,label={\textcolor{mypink}{\textbullet}},nosep]
-            #8
-        \end{itemize}
+        \textbf{\interestsheading}\par
+        #8%
     \end{minipage}\hfill
     \begin{minipage}[c]{0.15\linewidth}\includegraphics[width=\linewidth]{#3}\end{minipage}\par
 }
-\newcommand{\topic}[2]{\item \ccslink{#1}{#2}}
+% Expand the same nested topics into Forest's bracket notation before parsing.
+\newcommand{\topic}[3]{[{\noexpand\ccslink{#1}{#2}} #3]}
+\newcommand{\ccsroot}[3]{%
+    \expanded{\noexpand\interesttree{\topic{#1}{#2}{#3}}}\par
+}
+\newcommand{\interesttree}[1]{%
+    \begin{forest}
+        for tree={grow'=0, folder, l sep=1.3em, s sep=0pt, inner sep=0pt,
+            text height=0.8\baselineskip, text depth=0.2\baselineskip,
+            edge={mypink, thin, shorten >=0.25em}},
+        #1
+    \end{forest}%
+}
 
 \newenvironment{cvsection}[2]
     {\par\medskip\hrule\smallskip

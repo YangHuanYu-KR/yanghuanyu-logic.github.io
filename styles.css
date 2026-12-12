@@ -79,8 +79,27 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
 .position { font-weight: 700; color: var(--cv-accent); }
 .interests { grid-area: interests; margin-top: var(--cv-entry-gap); }
 .interests h2 { font-size: inherit; line-height: inherit; }
-.interests ul { padding-left: 1em; }
-.interests li::marker { color: var(--cv-accent); }
+.interests ul { list-style: none; padding: 0; }
+.interests > ul > li + li { margin-top: 0.15em; }
+.interests ul ul { padding-left: 1.3em; }
+.interests ul ul > li { position: relative; text-wrap: balance; }
+.interests ul ul > li::before,
+.interests ul ul > li::after {
+  content: "";
+  position: absolute;
+  left: -0.95em;
+}
+.interests ul ul > li::before {
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--cv-accent);
+}
+.interests ul ul > li:last-child::before { bottom: auto; height: 0.5lh; }
+.interests ul ul > li::after {
+  width: 0.7em;
+  top: 0.5lh;
+  border-top: 1px solid var(--cv-accent);
+}
 
 .section {
   /* The preceding HTML line box already includes part of the TeX vertical space. */

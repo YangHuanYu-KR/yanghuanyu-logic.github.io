@@ -13,6 +13,7 @@
     \input{print-layout.tex}
 \fi
 \newcommand{\ccslink}[2]{\href{https://cran.r-project.org/web/classifications/ACM-2012.html\#_#2}{#1}}
+\newcommand{\interestsheading}{Research interests (ACM CCS)}
 \newcommand{\underreview}[1]{\cvitalic{Manuscript under review at #1.}}
 \newcommand{\preprint}[2]{\href{https://arxiv.org/abs/#1}{arXiv:#1} (#2).}
 \newcommand{\proceedings}[4]{In \cvitalic{#1} (#2), pp. #3. \href{https://doi.org/#4}{doi:#4}.}
@@ -28,10 +29,21 @@
     {University of Science and Technology of China}
     {\CVEmail}
     {%
-        \topic{Answer Set Programming}{10010196}
-        \topic{Knowledge Representation and Reasoning}{10010187}
-        \topic{Planning and Scheduling}{10010199}
-        \topic{Nonmonotonic Reasoning}{10010189}
+        \ccsroot{Computing methodologies}{10010147}{
+            \topic{Artificial intelligence}{10010178}{
+                \topic{Knowledge representation and reasoning}{10010187}{
+                    \topic{Logic programming and answer set programming}{10010196}{}
+                    \topic{Nonmonotonic, default reasoning and belief revision}{10010189}{}
+                }
+                \topic{Planning and scheduling}{10010199}{}
+            }
+        }
+        \ccsroot{Theory of computation}{10003752}{
+            \topic{Logic}{10003790}{
+                \topic{Constraint and logic programming}{10003795}{}
+                \topic{Higher order logic}{10003800}{}
+            }
+        }
     }
 
 \begin{cvsection}{publications}{Publications and Manuscripts}

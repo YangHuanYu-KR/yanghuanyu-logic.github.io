@@ -12,10 +12,15 @@
     \HCode{</h1><p class="chinese-name" lang="zh-Hans">\detokenize{#2}</p></div>}%
     \HCode{<nav class="profile-links" aria-label="Academic profiles and email">}\CVProfiles{#7}\HCode{</nav></div>}%
     \HCode{<div class="affiliation"><p class="position">}#4\HCode{</p><p>}#5\HCode{<br />}#6\HCode{</p></div>}%
-    \HCode{<section class="interests" aria-labelledby="interests-heading"><h2 id="interests-heading">Research interests</h2><ul>}#8\HCode{</ul></section>}%
+    \HCode{<section class="interests" aria-labelledby="interests-heading"><h2 id="interests-heading">}\interestsheading\HCode{</h2><ul>}#8\HCode{</ul></section>}%
     \HCode{<img class="portrait" src="cv/#3" width="914" height="1280" alt="Portrait of #1" /></header>}%
 }
-\newcommand{\topic}[2]{\HCode{<li>}\ccslink{#1}{#2}\HCode{</li>}}
+\newcommand{\topic}[3]{%
+    \HCode{<li>}\ccslink{#1}{#2}%
+    \IfBlankF{#3}{\HCode{<ul>}#3\HCode{</ul>}}%
+    \HCode{</li>}%
+}
+\let\ccsroot\topic
 
 \newenvironment{cvsection}[2]
     {\HCode{<section class="section" id="#1" aria-labelledby="#1-heading"><h2 id="#1-heading">}#2%
