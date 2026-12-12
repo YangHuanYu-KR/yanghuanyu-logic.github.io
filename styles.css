@@ -34,10 +34,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .skip-link { position: absolute; top: 0; left: 0; padding: 0.4rem; background: #fff; transform: translateY(-110%); }
 .skip-link:focus { transform: none; }
 
-/* The build reads these page dimensions and type sizes from the print layout. */
+/* Use the paper width for the web content, with margins outside it. */
 .page {
-  width: min(100%, var(--cv-page-width));
+  box-sizing: content-box;
+  max-width: var(--cv-page-width);
   padding: var(--cv-margin);
+  padding-inline: clamp(1.65rem, 50% - 21.5rem, var(--cv-margin));
   margin-inline: auto;
   font: var(--cv-text-size)/var(--cv-text-leading) "Libertinus Serif", Georgia, serif;
   font-synthesis: none;
@@ -77,28 +79,32 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
 .portrait { grid-area: photo; width: 100%; height: auto; display: block; align-self: center; }
 .affiliation { grid-area: affiliation; }
 .position { font-weight: 700; color: var(--cv-accent); }
-.interests { grid-area: interests; margin-top: var(--cv-entry-gap); }
+.interests {
+  grid-area: interests;
+  margin-top: var(--cv-entry-gap);
+  --branch-line: 1px solid #a64e70;
+  --branch-height: 0.62em;
+}
 .interests h2 { font-size: inherit; line-height: inherit; }
-.interests ul { list-style: none; padding: 0; }
-.interests > ul > li + li { margin-top: 0.15em; }
-.interests ul ul { padding-left: 1.3em; }
-.interests ul ul > li { position: relative; text-wrap: balance; }
-.interests ul ul > li::before,
-.interests ul ul > li::after {
+.interests ul { list-style: none; padding-left: 1.25em; }
+.interests > ul > li > a { font-weight: 700; }
+.interests li { position: relative; text-wrap: balance; }
+.interests li::before,
+.interests li:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: -0.95em;
+  left: -0.92em;
+  border-left: var(--branch-line);
 }
-.interests ul ul > li::before {
+.interests li::before {
   top: 0;
-  bottom: 0;
-  border-left: 1px solid var(--cv-accent);
+  height: var(--branch-height);
+  width: 0.68em;
+  border-bottom: var(--branch-line);
 }
-.interests ul ul > li:last-child::before { bottom: auto; height: 0.5lh; }
-.interests ul ul > li::after {
-  width: 0.7em;
-  top: 0.5lh;
-  border-top: 1px solid var(--cv-accent);
+.interests li:not(:last-child)::after {
+  top: var(--branch-height);
+  bottom: 0;
 }
 
 .section {
@@ -167,6 +173,7 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
     column-gap: 0.8rem;
   }
   .affiliation { margin-top: 0.8rem; }
+  .interests { --branch-height: 0.68em; }
   .section { margin-top: var(--cv-section-gap); }
   .details { flex-wrap: wrap; }
   .profile-links { --icon-padding: 10px; }

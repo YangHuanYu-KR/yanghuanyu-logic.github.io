@@ -6,6 +6,7 @@ and make4ht. Both outputs are staged until both compilations succeed.
 """
 
 from datetime import datetime
+from hashlib import sha256
 import os
 from pathlib import Path
 import shutil
@@ -62,9 +63,11 @@ def main():
         run(["latexmk", "-xelatex", "-halt-on-error", "-file-line-error",
              "-interaction=nonstopmode", "main.tex"], workdir, environment)
 
-        # A separate job selects the web layout without changing the source.
+        # Make each stylesheet revision a distinct URL for returning visitors.
+        style_version = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:12]
         (workdir / "web.tex").write_text(
             "\\def\\WebEdition{1}\n"
+            f"\\def\\WebStyleVersion{{{style_version}}}\n"
             f"\\def\\WebUpdatedISO{{{updated.isoformat()}}}\n"
             f"\\def\\WebUpdatedDate{{{updated.day} {updated:%B %Y}}}\n"
             "\\input{main.tex}\n", encoding="utf-8"
