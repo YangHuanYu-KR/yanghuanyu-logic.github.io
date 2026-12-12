@@ -119,19 +119,14 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
 .details + p { font-size: var(--cv-small-size); line-height: var(--cv-small-leading); }
 .service strong { margin-right: 1em; }
 .site-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5em 1em;
   margin-top: 1.5em;
   padding-top: 0.6em;
   border-top: 0.4pt solid #ccc;
   color: #555;
   font-size: var(--cv-small-size);
   line-height: var(--cv-small-leading);
+  text-align: right;
 }
-.site-footer img { display: block; height: 18px; }
 
 @media screen and (max-width: 46rem) {
   .page {
