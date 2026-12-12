@@ -6,6 +6,11 @@
 \definecolor{mypink}{RGB}{190,120,145}
 \hypersetup{pdftitle={\CVName{} - Curriculum Vitae},pdfauthor={\CVName}}
 \urlstyle{same}
+\newcommand{\profilelink}[3]{\href{#1}{%
+    \pdfstringdef\cvprofilelabel{#3}%
+    \special{pdf:literal direct /Span<</ActualText(\cvprofilelabel)>>BDC}%
+    \includegraphics[height=13pt]{icons/#2.png}%
+    \special{pdf:literal direct EMC}}}
 
 \newlength{\cvborder}
 \setlength{\cvborder}{15mm}
@@ -17,7 +22,7 @@
 \NewExpandableDocumentCommand{\cvcsscolor}{m}{\c_hash_str #1}
 % Space the characters across the English name while keeping one copyable word.
 \NewDocumentCommand{\cvchinesename}{m}{
-    \hbox_to_wd:nn {\wd\cvnamebox}{
+    \hbox_to_wd:nn {\linewidth}{
         \LARGE\cvchinesefont
         \pdfstringdef\cvpdfname{#1}
         \special{pdf:literal~direct~ /Span<</ActualText(\cvpdfname)>>BDC}
@@ -53,7 +58,7 @@
 \newsavebox{\cvnamebox}
 \newcommand{\cvprofile}[8]{%
     \sbox{\cvnamebox}{\LARGE\bfseries #1}%
-    \begin{minipage}[c]{0.27\linewidth}
+    \begin{minipage}[c]{\wd\cvnamebox}
         \usebox{\cvnamebox}\par\vspace{2pt}
         \cvchinesename{#2}\par\smallskip
         {\small\CVProfiles\par}

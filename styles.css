@@ -54,11 +54,17 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .names { width: max-content; }
 .profile-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.65em;
+  gap: 0.25rem;
   margin-top: var(--cv-entry-gap);
 }
-.profile-links a { white-space: nowrap; }
+.profile-links a {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.25rem;
+}
+.profile-links a:hover { background: #f1f1f1; }
 h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-space: nowrap; }
 .chinese-name {
   margin-top: 2pt;
@@ -73,7 +79,7 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
 .interests h2 { font-size: inherit; line-height: inherit; }
 .interests ul { padding-left: 1em; }
 .interests li::marker { color: var(--cv-accent); }
-.contact { grid-area: contact; display: flex; flex-wrap: wrap; gap: 0 1em; margin-top: var(--cv-entry-gap); font-style: normal; }
+.contact { grid-area: contact; margin-top: var(--cv-entry-gap); font-style: normal; }
 
 .section {
   /* The preceding HTML line box already includes part of the TeX vertical space. */
@@ -143,5 +149,5 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
   .affiliation { margin-top: 0.8rem; }
   .section { margin-top: var(--cv-section-gap); }
   .details { flex-wrap: wrap; }
-  .profile-links a { padding-block: 0.25em; }
+  .profile-links a { width: 2.75rem; height: 2.75rem; }
 }
