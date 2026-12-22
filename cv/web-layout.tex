@@ -11,7 +11,7 @@
     \HCode{<header class="profile" aria-labelledby="name"><div class="name-line"><div class="names"><h1 id="name">}#1%
     \HCode{</h1><p class="chinese-name" lang="zh-Hans">\detokenize{#2}</p></div>}%
     \HCode{<nav class="profile-links" aria-label="Academic profiles and email">}\CVProfiles{#7}\HCode{</nav></div>}%
-    \HCode{<div class="affiliation"><p class="position">}#4\HCode{</p><p>}#5\HCode{<br />}#6\HCode{</p></div>}%
+    \HCode{<div class="affiliation"><p class="position">}#4\HCode{</p><p>}#5\HCode{</p><p>}#6\HCode{</p></div>}%
     \HCode{<section class="interests" aria-labelledby="interests-heading"><h2 id="interests-heading">}\interestsheading\HCode{</h2><ul>}#8\HCode{</ul></section>}%
     \HCode{<img class="portrait" src="cv/#3" width="914" height="1280" alt="Portrait of #1" /></header>}%
 }
@@ -28,6 +28,7 @@
     {\HCode{</ul></section>}}
 \newcommand{\self}[1]{\HCode{<strong>}#1\HCode{</strong>}}
 \newcommand{\cvitalic}[1]{\HCode{<em>}#1\HCode{</em>}}
+\newcommand{\cvgroup}[1]{\HCode{<span class="keep-together">}#1\HCode{</span>}}
 \newcommand{\paper}[3]{\HCode{<li><p class="citation">}#1. \HCode{<cite class="paper-title">}“#2.”\HCode{</cite>} #3\HCode{</p></li>}}
 \newcommand{\planline}[1]{\HCode{<span class="plan">}#1\HCode{</span>}}
 \newcommand{\entry}[4]{\HCode{<li><h3>}#1\HCode{</h3><p class="details">}#2%

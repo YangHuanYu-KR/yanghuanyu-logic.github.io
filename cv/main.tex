@@ -14,7 +14,8 @@
 \fi
 \newcommand{\ccslink}[2]{\href{https://cran.r-project.org/web/classifications/ACM-2012.html\#_#2}{#1}}
 \newcommand{\interestsheading}{Research interests (ACM CCS)}
-\newcommand{\underreview}[1]{\cvitalic{Manuscript under review at #1.}}
+\newcommand{\underreview}[1]{\cvgroup{\cvitalic{Manuscript under review at #1.}}}
+\newcommand{\accepted}[1]{\cvgroup{\cvitalic{Accepted for publication in the #1.}}}
 \newcommand{\preprint}[2]{\href{https://arxiv.org/abs/#1}{arXiv:#1} (#2).}
 \newcommand{\proceedings}[4]{In \cvitalic{#1} (#2), pp. #3. \href{https://doi.org/#4}{doi:#4}.}
 \newcommand{\submissionplan}[1]{\planline{Planned submission to #1.}}
@@ -24,7 +25,7 @@
 \begin{cvpage}
 
 \cvprofile{\CVName}{杨环宇}{portrait.jpg}
-    {Ph.D. Student in Computer Application Technology}
+    {Ph.D. Student in \cvgroup{Computer Application Technology}}
     {School of Computer Science and Technology}
     {University of Science and Technology of China}
     {\CVEmail}
@@ -49,14 +50,14 @@
 \begin{cvsection}{publications}{Publications and Manuscripts}
 % List first-author, corresponding-author, and other co-authored work in that order.
 \paper{\self{H. Yang}, Y. Wu, F. Zhu, and J. Ji}
-    {Replacing ASP Modules under positive Feedback}
+    {Replacing ASP Modules in the Presence of Positive Feedback}
     {\underreview{IJCAI 2027}}
 \paper{\self{H. Yang}, Y. Wu, F. Zhu, and J. Ji}
-    {Agreement and Recovery in Higher-Order Answer Set Programming}
+    {Comparing Two Semantics for Higher-Order Answer Set Programming}
     {\underreview{IJCAI 2027}}
 \paper{\self{H. Yang}, Y. Wu, F. Zhu, and J. Ji}
     {Sort-Aware Grounding for Incremental Answer Set Solving}
-    {\underreview{AAMAS 2027}}
+    {\accepted{Findings of AAMAS 2027}}
 \paper{\self{H. Yang}, Y. Wu, and J. Ji}
     {A Four-Valued Normative Intermediate Representation for ASP-Oriented Compliance Reasoning}
     {\preprint{2606.04619}{2026}\submissionplan{ICLP 2027 (TC)}}

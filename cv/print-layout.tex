@@ -59,17 +59,20 @@
 \newsavebox{\cvnamebox}
 \newcommand{\cvprofile}[8]{%
     \sbox{\cvnamebox}{\LARGE\bfseries #1}%
-    \begin{minipage}[c]{\wd\cvnamebox}
-        \usebox{\cvnamebox}\par\vspace{2pt}
-        \cvchinesename{#2}\par\medskip
-        \noindent\makebox[\linewidth]{\CVProfiles[\hfill]{#7}}\par
+    \begin{minipage}[c]{0.345\linewidth}\centering
+        \begin{minipage}{\wd\cvnamebox}
+            \usebox{\cvnamebox}\par\vspace{2pt}
+            \cvchinesename{#2}\par\medskip
+            \noindent\makebox[\linewidth]{\CVProfiles[\hfill]{#7}}\par
+        \end{minipage}\par\medskip
+        {\color{mypink}\textbf{#4}}\par
+        \footnotesize #5\par #6\par
     \end{minipage}\hfill
-    \begin{minipage}[c]{0.55\linewidth}\raggedright
-        {\color{mypink}\textbf{#4}}\par #5\par #6\par\smallskip
+    \begin{minipage}[c]{0.485\linewidth}\raggedright\small
         \textbf{\interestsheading}\par
         #8%
     \end{minipage}\hfill
-    \begin{minipage}[c]{0.15\linewidth}\includegraphics[width=\linewidth]{#3}\end{minipage}\par
+    \begin{minipage}[c]{0.13\linewidth}\includegraphics[width=\linewidth]{#3}\end{minipage}\par
 }
 % Expand the same nested topics into Forest's bracket notation before parsing.
 \newcommand{\topic}[3]{[{\noexpand\ccslink{#1}{#2}} #3]}
@@ -78,7 +81,7 @@
 }
 \newcommand{\interesttree}[1]{%
     \begin{forest}
-        for tree={grow'=0, folder, l sep=1.3em, s sep=0pt, inner sep=0pt,
+        for tree={grow'=0, folder, l sep=1em, s sep=0pt, inner sep=0pt,
             text height=0.8\baselineskip, text depth=0.2\baselineskip,
             edge={mypink, thin, shorten >=0.25em}},
         #1
@@ -91,6 +94,7 @@
     {\par}
 \newcommand{\self}[1]{\textcolor{mypink}{\textbf{#1}}}
 \newcommand{\cvitalic}[1]{\emph{#1}}
+\newcommand{\cvgroup}[1]{\mbox{#1}}
 \newcommand{\paper}[3]{\par\smallskip
     {\leftskip=1em\noindent\hspace*{-1em}#1. “#2.” #3\par}}
 \newcommand{\planline}[1]{\par{\small #1\par}}

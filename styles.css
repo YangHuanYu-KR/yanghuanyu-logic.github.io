@@ -33,6 +33,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 .skip-link { position: absolute; top: 0; left: 0; padding: 0.4rem; background: #fff; transform: translateY(-110%); }
 .skip-link:focus { transform: none; }
+.keep-together { display: inline-block; text-indent: 0; text-wrap: balance; }
 
 /* Use the paper width for the web content, with margins outside it. */
 .page {
@@ -47,13 +48,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 .profile {
   display: grid;
-  grid-template-columns: max-content minmax(0, max-content) 15%;
-  grid-template-areas: "name affiliation photo" "name interests photo";
+  grid-template-columns: 18em minmax(0, 1fr) 15%;
+  grid-template-areas: "name interests photo" "affiliation interests photo";
   column-gap: 1em;
-  justify-content: space-between;
-  align-items: start;
+  align-items: center;
 }
-.name-line { grid-area: name; width: max-content; align-self: center; }
+.name-line { grid-area: name; width: max-content; place-self: end center; }
 .profile-links {
   --icon-padding: 4px;
   display: flex;
@@ -76,17 +76,23 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
   text-align-last: justify;
   text-justify: inter-character;
 }
-.portrait { grid-area: photo; width: 100%; height: auto; display: block; align-self: center; }
-.affiliation { grid-area: affiliation; }
+.portrait { grid-area: photo; width: 100%; height: auto; display: block; }
+.affiliation {
+  grid-area: affiliation;
+  align-self: start;
+  margin-top: var(--cv-entry-gap);
+  text-align: center;
+  text-wrap: balance;
+}
+.affiliation p + p { font-size: var(--cv-small-size); line-height: var(--cv-small-leading); }
 .position { font-weight: 700; color: var(--cv-accent); }
 .interests {
   grid-area: interests;
-  margin-top: var(--cv-entry-gap);
   --branch-line: 1px solid #a64e70;
   --branch-height: 0.62em;
 }
 .interests h2 { font-size: inherit; line-height: inherit; }
-.interests ul { list-style: none; padding-left: 1.25em; }
+.interests ul { list-style: none; padding-left: 1.1em; }
 .interests > ul > li > a { font-weight: 700; }
 .interests li { position: relative; text-wrap: balance; }
 .interests li::before,
@@ -172,8 +178,10 @@ h1 { font-size: var(--cv-name-size); line-height: var(--cv-name-leading); white-
     grid-template-areas: "name photo" "affiliation affiliation" "interests interests";
     column-gap: 0.8rem;
   }
-  .affiliation { margin-top: 0.8rem; }
-  .interests { --branch-height: 0.68em; }
+  .name-line { place-self: center start; }
+  .affiliation { margin-top: 0.8rem; text-align: left; }
+  .affiliation p + p { font-size: inherit; line-height: inherit; }
+  .interests { margin-top: var(--cv-entry-gap); --branch-height: 0.68em; }
   .section { margin-top: var(--cv-section-gap); }
   .details { flex-wrap: wrap; }
   .profile-links { --icon-padding: 10px; }
